@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "Anypoint MQ Shovel Tool",
+  "version": "1.0.0",
+  "description": "Visually shovel messages from Anypoint MQ Dead Letter Queues back to their source queues.",
+  "permissions": [
+    "storage",
+    "scripting",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://anypoint.mulesoft.com/*",
+    "https://mq-*.anypoint.mulesoft.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://anypoint.mulesoft.com/*"],
+      "js": ["content.js"],
+      "css": ["shovel-ui.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["shovel-ui.js", "shovel-ui.css"],
+      "matches": ["https://anypoint.mulesoft.com/*"]
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Anypoint MQ Shovel Tool",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  }
+}

@@ -1,0 +1,53 @@
+/**
+ * shovel-ui.css
+ * Styles for the Shovel button injected into the Anypoint MQ Destinations table.
+ * These are deliberately minimal and scoped to our own class names to avoid
+ * interfering with Anypoint Platform's Angular styles.
+ * The full panel UI is rendered in Shadow DOM via content.js and needs no styles here.
+ */
+
+/* Shovel button host wrapper — inline-flex so it sits next to existing action buttons */
+.amq-shovel-btn-host {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+/* The Shovel button itself */
+.amq-shovel-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-family: 'Source Sans Pro', system-ui, sans-serif;
+  font-weight: 600;
+  color: #00A1DF;
+  background: transparent;
+  border: 1px solid #00A1DF;
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s, color 0.15s;
+  line-height: 1.4;
+  /* Ensure we don't accidentally inherit conflicting Angular styles */
+  box-sizing: border-box;
+  outline: none;
+}
+
+.amq-shovel-btn:hover {
+  background: #00A1DF;
+  color: #ffffff;
+}
+
+.amq-shovel-btn:active {
+  background: #0091c7;
+  border-color: #0091c7;
+  color: #ffffff;
+}
+
+.amq-shovel-btn:focus-visible {
+  outline: 2px solid #00A1DF;
+  outline-offset: 2px;
+}
